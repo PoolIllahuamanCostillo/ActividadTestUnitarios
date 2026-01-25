@@ -14,11 +14,11 @@ public class CocheService {
      * 0000ZZZ
      **/
     public boolean validaMatricula(String matricula) {
-        return matricula.matches("\\d{4}[A-Z]{3}");
+        return matricula!= null && matricula.matches("`\\d{4}[A-Z]{3}");
     }
 
     public void comprarCoche(Coche coche) {
-        if (!validaMatricula(coche.getMatricula())) {
+        if (coche ==null || !validaMatricula(coche.getMatricula())) {
             throw new IllegalArgumentException("Matrícula invalida");
         }
         cocheRepository.save(coche);
@@ -29,5 +29,11 @@ public class CocheService {
             throw new IllegalArgumentException("Matrícula invalida");
         }
         return cocheRepository.findByMatricula(matricula);
+    }
+
+    public void llamadasAFinByMatricula(int veces){
+        for (int i = 0; i < veces; i++) {
+            cocheRepository.findByMatricula("assa");
+        }
     }
 }
